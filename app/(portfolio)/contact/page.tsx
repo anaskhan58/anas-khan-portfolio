@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/shared/brand-icons";
 import { Container, PageHeader } from "@/components/shared/primitives";
@@ -17,6 +17,7 @@ const ICONS: Record<SocialLink["id"], ComponentType<SVGProps<SVGSVGElement>>> = 
   linkedin: LinkedInIcon,
   twitter: XIcon,
   email: Mail,
+  phone: Phone,
 };
 
 export default function ContactPage() {
@@ -31,7 +32,7 @@ export default function ContactPage() {
       <ul className="grid max-w-3xl gap-4 py-12 sm:grid-cols-2">
         {links.map((l) => {
           const Icon = ICONS[l.id];
-          const external = l.id !== "email";
+          const external = l.external;
           return (
             <li key={l.id}>
               <a

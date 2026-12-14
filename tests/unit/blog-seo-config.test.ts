@@ -86,7 +86,7 @@ describe("site configuration", () => {
   });
 
   it("only returns configured social links", () => {
-    const links = getSocialLinks({ ...social, linkedin: null, twitter: null, email: null });
+    const links = getSocialLinks({ ...social, linkedin: null, twitter: null, email: null, phone: null });
     expect(links.map((l) => l.id)).toEqual(["github"]);
     const withEmail = getSocialLinks({ ...social, email: "a@b.dev" });
     expect(withEmail.find((l) => l.id === "email")?.href).toBe("mailto:a@b.dev");

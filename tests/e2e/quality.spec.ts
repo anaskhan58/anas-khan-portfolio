@@ -108,7 +108,7 @@ test.describe("site-wide quality checks", () => {
   });
 
   test("no private details or unfinished placeholders appear in published pages", async ({ page, request }) => {
-    const forbidden = [/iith\.ac\.in/i, /TODO/, /lorem ipsum/i, /placeholder/i, /\bCGPA\b/i, /Envision/i, /\+91[\s-]?\d/];
+    const forbidden = [/iith\.ac\.in/i, /TODO/, /lorem ipsum/i, /placeholder/i, /\bCGPA\b/i, /Envision/i];
     for (const path of await getSitemapPaths(request)) {
       await page.goto(path);
       const text = await page.locator("body").innerText();

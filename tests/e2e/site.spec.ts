@@ -97,6 +97,18 @@ test.describe("project detail pages", () => {
   });
 });
 
+test.describe("contact", () => {
+  test("shows email and phone as mailto and tel links", async ({ page }) => {
+    await page.goto("/contact");
+    await expect(page.getByRole("link", { name: /anaskhancareer58@gmail\.com/ })).toHaveAttribute(
+      "href",
+      "mailto:anaskhancareer58@gmail.com",
+    );
+    await expect(page.getByRole("link", { name: /\+91 93989 57720/ })).toHaveAttribute("href", "tel:+919398957720");
+    await expect(page.getByRole("link", { name: /\+91 93989 57720/ })).not.toHaveAttribute("target", "_blank");
+  });
+});
+
 test.describe("resume and build in public", () => {
   test("resume renders without a download button until a reviewed PDF is configured", async ({ page }) => {
     await page.goto("/resume");

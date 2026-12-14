@@ -33,7 +33,7 @@ export function SiteFooter() {
           <ul className="text-muted space-y-2 text-sm">
             {links.map((l) => (
               <li key={l.id}>
-                <a href={l.href} className="hover:text-fg" {...(l.id !== "email" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <a href={l.href} className="hover:text-fg" {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {l.label}
                 </a>
               </li>
