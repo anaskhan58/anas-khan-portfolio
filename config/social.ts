@@ -5,7 +5,8 @@
 export const social = {
   github: "https://github.com/anaskhan58" as string | null,
   githubHandle: "anaskhan58",
-  linkedin: null as string | null,
+  /** Confirmed by the owner on 2026-12-14. */
+  linkedin: "https://www.linkedin.com/in/anaskhan58" as string | null,
   twitter: null as string | null,
   /** X/Twitter handle without "@", used for twitter:creator metadata. */
   twitterHandle: null as string | null,
