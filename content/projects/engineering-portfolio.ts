@@ -29,7 +29,7 @@ export const engineeringPortfolio: Project = {
     "GitHub Actions",
     "Vercel",
   ],
-  repo: null,
+  repo: "https://github.com/anaskhan58/anas-khan-portfolio",
   demo: null,
   metrics: [],
   caseStudy: {

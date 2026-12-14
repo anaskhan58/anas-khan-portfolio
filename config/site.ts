@@ -64,7 +64,7 @@ export const siteConfig = {
     updated: null as string | null,
   },
   /** Repository of this website. Null until the owner approves a public repo. */
-  sourceRepo: null as string | null,
+  sourceRepo: "https://github.com/anaskhan58/anas-khan-portfolio" as string | null,
 } as const;
 
 export type SiteConfig = typeof siteConfig;
