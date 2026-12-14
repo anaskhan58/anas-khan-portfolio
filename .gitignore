@@ -49,3 +49,6 @@ next-env.d.ts
 
 # raw Lighthouse JSON (summaries are committed)
 /build-in-public/PERFORMANCE/*.json
+
+.vercel
+.env*
