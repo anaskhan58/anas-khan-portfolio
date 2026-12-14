@@ -9,7 +9,7 @@ export const engineeringPortfolio: Project = {
   title: "Engineering Portfolio",
   tagline: "This website: a statically generated Next.js 16 site, built in public",
   summary:
-    "A server-first Next.js 16 portfolio with typed, schema-validated content, MDX articles, URL-driven project search, generated social images, automated tests and CI. Built with Claude Code assistance and documented as it was built.",
+    "A server-first Next.js 16 portfolio with typed, schema-validated content, MDX articles, URL-driven project search, generated social images, automated tests and CI. Documented as it was built.",
   status: "published",
   featured: true,
   order: 5,

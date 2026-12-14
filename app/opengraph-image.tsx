@@ -9,6 +9,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: "AI and Software Engineering",
     title: siteConfig.headline,
-    subtitle: "Engineering case studies in AI, backend and data systems. Open to 2027 roles.",
+    subtitle: "Engineering case studies in AI, backend and data systems. Open to fresher roles.",
   });
 }

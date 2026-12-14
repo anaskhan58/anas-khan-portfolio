@@ -45,7 +45,7 @@ export function SiteFooter() {
         <p>
           © {process.env.NEXT_PUBLIC_BUILD_YEAR} {siteConfig.name}
         </p>
-        <p>Built with Next.js and Claude Code assistance.</p>
+        <p>Built with Next.js.</p>
       </Container>
     </footer>
   );

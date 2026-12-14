@@ -20,8 +20,8 @@ export default function BuildInPublicPage() {
         title="How this portfolio is being built"
         description={
           <>
-            I am documenting this site as part of my 2027 off-campus job search: what was built, why, what went wrong and what was measured.
-            It is developed with Claude Code as an assistant; the full write-up is in the{" "}
+            I am documenting this site as part of my job search as a 2027 graduate: what was built, why, what went wrong and what was
+            measured. It is developed with Claude Code as an assistant; the full write-up is in the{" "}
             <Link href="/projects/engineering-portfolio" className="text-accent underline underline-offset-4">
               case study
             </Link>

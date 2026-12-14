@@ -29,7 +29,7 @@ export const siteConfig = {
   shortTitle: "Anas Khan",
   headline: "Building intelligent systems that solve real-world problems.",
   description:
-    "Engineering portfolio of Anas Khan, a B.Tech Biomedical Engineering student at IIT Hyderabad (2027) building AI, backend and data systems. Open to 2027 off-campus roles.",
+    "Engineering portfolio of Anas Khan, a B.Tech Biomedical Engineering student at IIT Hyderabad (2027) building AI, backend and data systems. Open to full-time fresher roles.",
   positioning:
     "An engineering student interested in building intelligent, reliable and scalable software systems, with a focus on artificial intelligence, backend engineering, data engineering and real-world applications.",
   url: resolveSiteUrl(),
@@ -42,7 +42,7 @@ export const siteConfig = {
   },
   availability: {
     open: true,
-    label: "Open to 2027 off-campus opportunities",
+    label: "Open to full-time fresher roles (2027 graduate)",
   },
   targetRoles: [
     "AI Engineer",

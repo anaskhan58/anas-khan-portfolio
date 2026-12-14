@@ -7,7 +7,7 @@ test.describe("homepage", () => {
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).toContainText("Anas Khan");
     await expect(h1).toContainText("Building intelligent systems");
-    await expect(page.getByText("Open to 2027 off-campus opportunities").first()).toBeVisible();
+    await expect(page.getByText("Open to full-time fresher roles (2027 graduate)").first()).toBeVisible();
     await expect(page.getByText("IIT Hyderabad").first()).toBeVisible();
     await expect(page.getByRole("link", { name: /View projects/ })).toBeVisible();
   });
