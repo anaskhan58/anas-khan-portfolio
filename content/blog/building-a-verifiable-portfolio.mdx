@@ -1,0 +1,41 @@
+---
+title: "Building a portfolio that only states what it can prove"
+description: "How this site validates every project and metric at build time, why it ships almost no JavaScript, and what Next.js 16 changed along the way."
+date: "2026-12-14"
+category: "Engineering"
+tags: ["Next.js", "TypeScript", "Content", "Build in Public"]
+draft: true
+---
+
+Most portfolio sites are written once and then drift away from the projects they describe. I wanted mine to fail the build when that happens. This post explains the three decisions that shaped it.
+
+## Every metric must name its source
+
+Projects are TypeScript objects checked by a Zod schema when the site builds. A metric cannot exist without a `source` field that points to the file it came from in the original repository:
+
+```ts
+export const metricSchema = z.object({
+  value: nonEmpty,
+  label: nonEmpty,
+  source: nonEmpty, // e.g. "docs/VERIFICATION_REPORT.md"
+  caveat: z.string().optional(),
+});
+```
+
+The `caveat` field exists because most numbers need context. A 93.2% extraction score on a 13-document set written by the same person who built the extractor is a regression check, not a benchmark, and the site says so next to the number.
+
+## Server first, client only where needed
+
+Every route is prerendered. The only client components are the theme toggle, the mobile menu, the project search and the copy-code button on articles like this one. Code blocks are highlighted at build time, so the browser downloads coloured HTML instead of a syntax highlighter.
+
+### Search state lives in the URL
+
+The projects page reads `?q=` and `?category=` from the URL. That makes filtered views shareable, and debouncing the input means typing does not push one history entry per keystroke.
+
+## Drafts never reach production
+
+Unreviewed projects and articles have `status: "draft"` or `draft: true`. They render in development, and production builds drop them. This article was a draft until I reviewed it.
+
+## What I would change next
+
+The Content-Security-Policy still allows inline scripts, because prerendered pages cannot carry a per-request nonce. Moving to hashed inline scripts would remove that allowance.
