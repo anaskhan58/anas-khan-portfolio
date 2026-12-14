@@ -25,14 +25,17 @@ export default function SkillsPage() {
             <h2 id={`g-${group.title}`} className="text-lg font-semibold tracking-tight">
               {group.title}
             </h2>
-            <p className="mt-1 text-sm text-muted">{group.description}</p>
-            <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-surface">
+            <p className="text-muted mt-1 text-sm">{group.description}</p>
+            <ul className="divide-border border-border bg-surface mt-4 divide-y rounded-2xl border">
               {group.skills.map((skill) => {
                 const evidence = skill.evidence.filter((slug) => projects.has(slug));
                 return (
-                  <li key={skill.name} className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <li
+                    key={skill.name}
+                    className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  >
                     <span className="text-sm font-medium">{skill.name}</span>
-                    <span className="text-xs text-subtle sm:text-right">
+                    <span className="text-subtle text-xs sm:text-right">
                       {evidence.map((slug, i) => (
                         <span key={slug}>
                           {i > 0 ? ", " : ""}

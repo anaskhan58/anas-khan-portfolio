@@ -19,7 +19,12 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
-  return pageMetadata({ title: `${project.title}: ${project.tagline}`, description: project.summary, path: `/projects/${project.slug}` });
+  return pageMetadata({
+    title: `${project.title}: ${project.tagline}`,
+    description: project.summary,
+    path: `/projects/${project.slug}`,
+    defaultImage: false,
+  });
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -28,7 +33,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
       <h2 id={id} className="text-xl font-semibold tracking-tight">
         {title}
       </h2>
-      <div className="mt-4 text-[15px] leading-relaxed text-muted">{children}</div>
+      <div className="text-muted mt-4 text-[15px] leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -38,7 +43,7 @@ function BulletList({ items }: { items: string[] }) {
     <ul className="space-y-2.5">
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+          <span className="bg-accent/70 mt-2.5 size-1.5 shrink-0 rounded-full" aria-hidden="true" />
           <span>{item}</span>
         </li>
       ))}
@@ -77,7 +82,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <ol className="space-y-3">
         {cs.dataFlow.map((step, i) => (
           <li key={step} className="flex gap-3">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full border border-border font-mono text-xs text-fg">{i + 1}</span>
+            <span className="border-border text-fg grid size-6 shrink-0 place-items-center rounded-full border font-mono text-xs">
+              {i + 1}
+            </span>
             <span>{step}</span>
           </li>
         ))}
@@ -101,12 +108,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     cs.decisions && (
       <div className="space-y-5">
         {cs.decisions.map((d) => (
-          <div key={d.title} className="rounded-xl border border-border bg-surface p-5">
-            <h3 className="font-medium text-fg">{d.title}</h3>
+          <div key={d.title} className="border-border bg-surface rounded-xl border p-5">
+            <h3 className="text-fg font-medium">{d.title}</h3>
             <p className="mt-2">{d.why}</p>
             {d.alternatives ? (
               <p className="mt-2 text-sm">
-                <span className="font-medium text-fg">Alternatives considered: </span>
+                <span className="text-fg font-medium">Alternatives considered: </span>
                 {d.alternatives}
               </p>
             ) : null}
@@ -126,16 +133,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     <Container>
       <JsonLd data={projectJsonLd(project)} />
       <div className="pt-10">
-        <Link href="/projects" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+        <Link href="/projects" className="text-muted hover:text-fg inline-flex items-center gap-1.5 text-sm">
           <ArrowLeft className="size-4" aria-hidden="true" /> All projects
         </Link>
       </div>
-      <header className="border-b border-border pb-10 pt-8">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+      <header className="border-border border-b pt-8 pb-10">
+        <p className="text-accent font-mono text-xs tracking-[0.18em] uppercase">
           {project.kind} · {project.period}
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{project.title}</h1>
-        <p className="mt-3 text-lg text-muted sm:text-xl">{project.tagline}</p>
+        <p className="text-muted mt-3 text-lg sm:text-xl">{project.tagline}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Categories">
           {project.categories.map((c) => (
             <li key={c}>
@@ -156,8 +163,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           ) : null}
         </div>
         {project.dataNotice ? (
-          <p className="mt-6 flex max-w-3xl gap-2.5 rounded-xl border border-border bg-surface-2 p-4 text-sm text-muted">
-            <ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+          <p className="border-border bg-surface-2 text-muted mt-6 flex max-w-3xl gap-2.5 rounded-xl border p-4 text-sm">
+            <ShieldAlert className="text-accent mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>{project.dataNotice}</span>
           </p>
         ) : null}
@@ -175,7 +182,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <div className="grid gap-12 pt-12 lg:grid-cols-[13rem_1fr]">
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-24">
-            <p className="mb-3 text-xs font-medium uppercase tracking-wider text-subtle">On this page</p>
+            <p className="text-subtle mb-3 text-xs font-medium tracking-wider uppercase">On this page</p>
             <ul className="space-y-2 text-sm">
               {sections.map((s) => (
                 <li key={s.id}>
@@ -187,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </ul>
           </div>
         </nav>
-        <div className="min-w-0 max-w-3xl space-y-12">
+        <div className="max-w-3xl min-w-0 space-y-12">
           {sections.map((s) => (
             <Section key={s.id} id={s.id} title={s.title}>
               {s.content}

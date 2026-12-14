@@ -31,4 +31,31 @@ export const milestones: Milestone[] = [
     screenshots: [],
     status: "done",
   },
+  {
+    id: "m5-m7",
+    date: "2026-12-14",
+    title: "Testing, accessibility and performance",
+    summary:
+      "Added unit and end-to-end tests, automated accessibility checks in both themes, and Lighthouse runs against the production build. The tests caught real problems before launch.",
+    highlights: [
+      "A schema validation library had leaked into the browser bundle and tripped the Content-Security-Policy; moving shared constants into a dependency-free module fixed both.",
+      "The projects page Largest Contentful Paint dropped from 2.6 s to 0.8 s (local lab run, mobile emulation) after removing a Suspense fallback swap.",
+      "Unknown project URLs returned HTTP 200 under Cache Components; a proxy check now returns a real 404.",
+    ],
+    screenshots: [
+      {
+        src: "/images/build-in-public/home-desktop.png",
+        alt: "Homepage of the portfolio on a desktop screen, dark theme",
+        width: 2880,
+        height: 1800,
+      },
+      {
+        src: "/images/build-in-public/home-mobile.png",
+        alt: "Homepage of the portfolio on a mobile screen, dark theme",
+        width: 750,
+        height: 1624,
+      },
+    ],
+    status: "done",
+  },
 ];

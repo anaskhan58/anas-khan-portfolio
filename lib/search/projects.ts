@@ -1,4 +1,4 @@
-import { PROJECT_CATEGORIES, type ProjectCategory } from "@/lib/validation/schemas";
+import { PROJECT_CATEGORIES, type ProjectCategory } from "@/lib/validation/categories";
 
 export type SearchableProject = {
   title: string;
@@ -35,11 +35,7 @@ export function normaliseQuery(raw: string | null | undefined): string {
  * Case-insensitive search across title, tagline, summary, categories and stack.
  * Every whitespace-separated term must match somewhere (AND semantics).
  */
-export function filterProjects<T extends SearchableProject>(
-  projects: readonly T[],
-  query: string,
-  category: ProjectCategory | null,
-): T[] {
+export function filterProjects<T extends SearchableProject>(projects: readonly T[], query: string, category: ProjectCategory | null): T[] {
   const terms = normaliseQuery(query).toLowerCase().split(" ").filter(Boolean);
   return projects.filter((p) => {
     if (category && !p.categories.includes(category)) return false;

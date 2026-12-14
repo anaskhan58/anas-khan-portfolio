@@ -20,14 +20,14 @@ export const auditguardAi: Project = {
   stack: ["Python 3.12", "pandas", "openpyxl", "Streamlit", "Altair", "Excel", "pytest"],
   repo: "https://github.com/anaskhan58/auditguard-ai",
   demo: null,
-  dataNotice:
-    "The company is fictional and every transaction is synthetic. Results describe a controlled experiment, not client outcomes.",
+  dataNotice: "The company is fictional and every transaction is synthetic. Results describe a controlled experiment, not client outcomes.",
   metrics: [
     {
       value: "47 / 47",
       label: "planted exceptions detected, with no false positives",
       source: "README.md",
-      caveat: "Also 0 of 7 legitimate look-alikes flagged; same result on unseen seeds 7, 123 and 2026. The same author planted the exceptions and wrote the rules.",
+      caveat:
+        "Also 0 of 7 legitimate look-alikes flagged; same result on unseen seeds 7, 123 and 2026. The same author planted the exceptions and wrote the rules.",
     },
     {
       value: "18",
@@ -58,7 +58,10 @@ export const auditguardAi: Project = {
         "A synthetic data generator plants known exceptions. The rules engine never sees the answer key; a firewall in the data layer refuses to return it, and a test checks that.",
       layers: [
         { name: "Data", items: ["Synthetic ledger generator (seeded)", "Answer-key firewall"] },
-        { name: "Engine", items: ["18 control tests (rules.py)", "Decimal money arithmetic", "Impact × likelihood scoring", "BM25 policy search"] },
+        {
+          name: "Engine",
+          items: ["18 control tests (rules.py)", "Decimal money arithmetic", "Impact × likelihood scoring", "BM25 policy search"],
+        },
         { name: "Outputs", items: ["Streamlit dashboard", "Excel re-performance workbook", "Audit report"] },
       ],
     },
@@ -76,17 +79,12 @@ export const auditguardAi: Project = {
         why: "Recomputing key results with spreadsheet formulas confirms the Python engine; 25 reconciliation checks come out at zero.",
       },
     ],
-    challenges: [
-      "Two rules produced false positives during development and were refined, which is recorded in the repository.",
-    ],
+    challenges: ["Two rules produced false positives during development and were refined, which is recorded in the repository."],
     lessons: [
       "Planting exceptions and writing rules as the same person measures consistency, not real-world accuracy. The README states this limitation.",
       "Testing on unseen random seeds is a cheap way to catch rules that overfit one dataset.",
     ],
-    testing: [
-      "pytest suite (221 tests reported in the README).",
-      "Detection validated on the default seed and on three unseen seeds.",
-    ],
+    testing: ["pytest suite (221 tests reported in the README).", "Detection validated on the default seed and on three unseen seeds."],
     limitations: [
       "Synthetic data only; real ledgers are messier.",
       "Runs locally; not deployed and no CI workflow.",

@@ -34,12 +34,12 @@ export const aiNewsAggregator: Project = {
   caseStudy: {
     overview:
       "A pipeline that scrapes, summarises, ranks and emails AI news once a day. It was built by following a recorded live build, with the code generated in a Claude Code session under my direction, then deployed and kept running on free infrastructure.",
-    problem:
-      "Following AI news across YouTube channels and company blogs takes time, and most items are not relevant to any one reader.",
+    problem: "Following AI news across YouTube channels and company blogs takes time, and most items are not relevant to any one reader.",
     solution:
       "Each stage is a separate, idempotent step: scrape → store content → summarise into a digest → rank against a reader profile → email the top ten. Re-running a step never duplicates work.",
     architecture: {
-      summary: "A sequential pipeline of single-call LLM stages, triggered by a GitHub Actions schedule and backed by a managed Postgres database.",
+      summary:
+        "A sequential pipeline of single-call LLM stages, triggered by a GitHub Actions schedule and backed by a managed Postgres database.",
       layers: [
         { name: "Sources", items: ["YouTube channels (RSS + transcripts)", "OpenAI news RSS", "Anthropic RSS mirrors"] },
         { name: "Pipeline", items: ["Scrapers", "Digest stage (LLM summary)", "Curator stage (0–10 relevance score)", "Email stage"] },

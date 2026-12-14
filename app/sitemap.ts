@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STATIC_ROUTES.map((path) => ({ url: absoluteUrl(path), changeFrequency: "weekly" as const, priority: path === "/" ? 1 : 0.7 })),
     ...getAllProjects(false).map((p) => ({ url: absoluteUrl(`/projects/${p.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...(posts.length > 0 ? [{ url: absoluteUrl("/blog"), changeFrequency: "weekly" as const, priority: 0.6 }] : []),
-    ...posts.map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: p.date, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...posts.map((p) => ({
+      url: absoluteUrl(`/blog/${p.slug}`),
+      lastModified: p.date,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
   ];
 }

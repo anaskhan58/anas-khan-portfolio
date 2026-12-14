@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: "Anas Khan is a Biomedical Engineering student at IIT Hyderabad (2027) moving into AI, backend and data engineering through hands-on projects.",
+  description:
+    "Anas Khan is a Biomedical Engineering student at IIT Hyderabad (2027) moving into AI, backend and data engineering through hands-on projects.",
   path: "/about",
 });
 
@@ -33,14 +34,14 @@ export default function AboutPage() {
     <Container>
       <PageHeader eyebrow="About" title="From biomedical engineering to building software systems" />
       <div className="grid gap-12 py-12 lg:grid-cols-[1fr_20rem]">
-        <div className="max-w-2xl space-y-6 text-[17px] leading-relaxed text-muted">
+        <div className="text-muted max-w-2xl space-y-6 text-[17px] leading-relaxed">
           <p>
             I am <span className="text-fg">{siteConfig.name}</span>, a {siteConfig.education.degree} student at{" "}
             {siteConfig.education.institution}, graduating in {siteConfig.education.graduationYear}.
           </p>
           <p>
-            My degree is in biomedical engineering, but the work I enjoy most is building software that holds up in real use. Through 2025 and
-            2026 I have moved deliberately in that direction by building complete systems rather than isolated exercises: a healthcare
+            My degree is in biomedical engineering, but the work I enjoy most is building software that holds up in real use. Through 2025
+            and 2026 I have moved deliberately in that direction by building complete systems rather than isolated exercises: a healthcare
             operations platform with an agent and a retrieval assistant, audit and finance analytics on full transaction populations, and a
             scheduled news pipeline that has run every day on free infrastructure.
           </p>
@@ -54,20 +55,20 @@ export default function AboutPage() {
             request: read it, test it and be ready to defend it. Each project records its decisions and mistakes so that I can explain the
             code, not just show it.
           </p>
-          <h2 className="pt-6 text-2xl font-semibold tracking-tight text-fg">How I approach engineering</h2>
+          <h2 className="text-fg pt-6 text-2xl font-semibold tracking-tight">How I approach engineering</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {principles.map((p) => (
               <Card key={p.title} className="p-5">
-                <h3 className="text-base font-semibold text-fg">{p.title}</h3>
+                <h3 className="text-fg text-base font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{p.body}</p>
               </Card>
             ))}
           </div>
-          <h2 className="pt-6 text-2xl font-semibold tracking-tight text-fg">What I am looking for</h2>
+          <h2 className="text-fg pt-6 text-2xl font-semibold tracking-tight">What I am looking for</h2>
           <p>
             I am open to {siteConfig.education.graduationYear} graduate roles in AI engineering, backend and data engineering, and software
-            development, especially on teams that ship AI features into real products and care about reliability. The fastest way to see
-            how I work is the{" "}
+            development, especially on teams that ship AI features into real products and care about reliability. The fastest way to see how
+            I work is the{" "}
             <Link href="/projects" className="text-accent underline underline-offset-4">
               project case studies
             </Link>
@@ -79,20 +80,20 @@ export default function AboutPage() {
             <dl className="space-y-4 text-sm">
               <div>
                 <dt className="text-subtle">Education</dt>
-                <dd className="mt-1 text-fg">{siteConfig.education.degree}</dd>
+                <dd className="text-fg mt-1">{siteConfig.education.degree}</dd>
                 <dd className="text-muted">{siteConfig.education.institution}</dd>
               </div>
               <div>
                 <dt className="text-subtle">Graduation</dt>
-                <dd className="mt-1 text-fg">{siteConfig.education.graduationYear}</dd>
+                <dd className="text-fg mt-1">{siteConfig.education.graduationYear}</dd>
               </div>
               <div>
                 <dt className="text-subtle">Focus</dt>
-                <dd className="mt-1 text-fg">AI systems, backend engineering, data engineering</dd>
+                <dd className="text-fg mt-1">AI systems, backend engineering, data engineering</dd>
               </div>
               <div>
                 <dt className="text-subtle">Status</dt>
-                <dd className="mt-1 text-fg">{siteConfig.availability.label}</dd>
+                <dd className="text-fg mt-1">{siteConfig.availability.label}</dd>
               </div>
             </dl>
           </Card>

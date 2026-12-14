@@ -22,8 +22,7 @@ export type SocialLink = {
 /** Returns only the channels that are configured, in display order. */
 export function getSocialLinks(s: typeof social = social): SocialLink[] {
   const links: SocialLink[] = [];
-  if (s.github)
-    links.push({ id: "github", label: "GitHub", href: s.github, display: `github.com/${s.githubHandle}` });
+  if (s.github) links.push({ id: "github", label: "GitHub", href: s.github, display: `github.com/${s.githubHandle}` });
   if (s.linkedin)
     links.push({ id: "linkedin", label: "LinkedIn", href: s.linkedin, display: s.linkedin.replace(/^https?:\/\/(www\.)?/, "") });
   if (s.twitter)

@@ -37,14 +37,14 @@ export default function ContactPage() {
               <a
                 href={l.href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-5 hover:border-border-strong"
+                className="border-border bg-surface hover:border-border-strong flex items-center gap-4 rounded-2xl border p-5"
               >
-                <span className="grid size-11 place-items-center rounded-xl border border-border bg-surface-2">
+                <span className="border-border bg-surface-2 grid size-11 place-items-center rounded-xl border">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block font-medium">{l.label}</span>
-                  <span className="block text-sm text-muted">{l.display}</span>
+                  <span className="text-muted block text-sm">{l.display}</span>
                 </span>
                 {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
               </a>

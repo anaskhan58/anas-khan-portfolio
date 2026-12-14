@@ -31,6 +31,9 @@ export const localaiStudio: Project = {
   caseStudy: {
     overview: "A local-only LLM client with a Rust backend, SQLite history and benchmarks for small models on a laptop CPU.",
     testing: ["13 smoke tests that require a running Ollama server; not in CI."],
-    limitations: ["Tool calling with llama3.2 is unreliable, so the coding agent is experimental.", "Installers are built but not tested end to end."],
+    limitations: [
+      "Tool calling with llama3.2 is unreliable, so the coding agent is experimental.",
+      "Installers are built but not tested end to end.",
+    ],
   },
 };

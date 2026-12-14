@@ -28,7 +28,7 @@ export default function ResumePage() {
             href={siteConfig.resume.pdfPath}
             download
             data-testid="resume-download"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-fg px-4 py-2.5 text-sm font-medium text-bg hover:bg-fg/85"
+            className="bg-fg text-bg hover:bg-fg/85 mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
           >
             <Download className="size-4" aria-hidden="true" /> Download PDF
           </a>
@@ -37,18 +37,18 @@ export default function ResumePage() {
 
       <article className="max-w-3xl space-y-12 py-12">
         <section aria-labelledby="r-edu">
-          <h2 id="r-edu" className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+          <h2 id="r-edu" className="text-accent font-mono text-xs tracking-[0.18em] uppercase">
             Education
           </h2>
           <div className="mt-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
             <p className="font-semibold">{siteConfig.education.institution}</p>
-            <p className="text-sm text-muted">Expected {siteConfig.education.graduationYear}</p>
+            <p className="text-muted text-sm">Expected {siteConfig.education.graduationYear}</p>
           </div>
           <p className="text-muted">{siteConfig.education.degree}</p>
         </section>
 
         <section aria-labelledby="r-proj">
-          <h2 id="r-proj" className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+          <h2 id="r-proj" className="text-accent font-mono text-xs tracking-[0.18em] uppercase">
             Projects
           </h2>
           <ul className="mt-4 space-y-6">
@@ -59,13 +59,13 @@ export default function ResumePage() {
                     <Link href={`/projects/${p.slug}`} className="hover:underline">
                       {p.title}
                     </Link>
-                    <span className="font-normal text-muted"> · {p.tagline}</span>
+                    <span className="text-muted font-normal"> · {p.tagline}</span>
                   </h3>
-                  <p className="shrink-0 text-sm text-muted">{p.period}</p>
+                  <p className="text-muted shrink-0 text-sm">{p.period}</p>
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{p.summary}</p>
+                <p className="text-muted mt-1 text-sm leading-relaxed">{p.summary}</p>
                 {p.metrics.length > 0 ? (
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
+                  <ul className="text-muted mt-2 list-disc space-y-1 pl-5 text-sm">
                     {p.metrics.slice(0, 2).map((m) => (
                       <li key={m.label}>
                         <span className="text-fg">{m.value}</span> {m.label}
@@ -73,14 +73,14 @@ export default function ResumePage() {
                     ))}
                   </ul>
                 ) : null}
-                <p className="mt-2 text-xs text-subtle">{p.stack.slice(0, 8).join(" · ")}</p>
+                <p className="text-subtle mt-2 text-xs">{p.stack.slice(0, 8).join(" · ")}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section aria-labelledby="r-skills">
-          <h2 id="r-skills" className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+          <h2 id="r-skills" className="text-accent font-mono text-xs tracking-[0.18em] uppercase">
             Technical skills
           </h2>
           <dl className="mt-4 space-y-2 text-sm">
@@ -95,7 +95,7 @@ export default function ResumePage() {
 
         {links.length > 0 ? (
           <section aria-labelledby="r-links">
-            <h2 id="r-links" className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+            <h2 id="r-links" className="text-accent font-mono text-xs tracking-[0.18em] uppercase">
               Links
             </h2>
             <ul className="mt-4 space-y-1 text-sm">

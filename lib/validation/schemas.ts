@@ -1,17 +1,7 @@
 import { z } from "zod";
+import { PROJECT_CATEGORIES, type ProjectCategory } from "./categories";
 
-export const PROJECT_CATEGORIES = [
-  "Artificial Intelligence",
-  "Agentic AI",
-  "Backend Engineering",
-  "Data Engineering",
-  "Full Stack",
-  "DevOps and Infrastructure",
-  "Analytics",
-  "Engineering Assessments",
-] as const;
-
-export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+export { PROJECT_CATEGORIES, type ProjectCategory };
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slug must be kebab-case");
 const httpsUrl = z.url({ protocol: /^https$/ });

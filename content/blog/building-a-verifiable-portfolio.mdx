@@ -34,7 +34,27 @@ The projects page reads `?q=` and `?category=` from the URL. That makes filtered
 
 ## Drafts never reach production
 
-Unreviewed projects and articles have `status: "draft"` or `draft: true`. They render in development, and production builds drop them. This article was a draft until I reviewed it.
+Unreviewed projects and articles have `status: "draft"` or `draft: true`. They render in development, and production builds drop them. This article stays a draft until I have reviewed it.
+
+## A Next.js 16 surprise: a 404 page with a 200 status
+
+With Cache Components enabled, Next.js sends a prerendered static shell first and streams the rest. When a project slug did not exist, the page called `notFound()`, the visitor saw the 404 page, but the HTTP status was already `200`, because the status is fixed when the shell is sent. Next.js adds a `noindex` tag in that case, but link checkers and some crawlers still treat it as a working page.
+
+The fix was to check the slug before rendering starts, in `proxy.ts`, against an in-memory set of published slugs:
+
+```ts
+const PROJECT_SLUGS = new Set(getAllProjects().map((p) => p.slug));
+
+export function proxy(request: NextRequest) {
+  const slug = request.nextUrl.pathname.split("/")[2];
+  if (slug && !PROJECT_SLUGS.has(decodeURIComponent(slug))) {
+    return NextResponse.rewrite(new URL("/__not-found", request.url));
+  }
+  return NextResponse.next();
+}
+```
+
+An end-to-end test now asserts that unknown and draft project URLs return a real `404`.
 
 ## What I would change next
 

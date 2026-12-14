@@ -41,7 +41,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex size-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg"
+        className="text-muted hover:bg-surface-2 hover:text-fg inline-flex size-10 items-center justify-center rounded-lg"
       >
         {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
       </button>
@@ -49,7 +49,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
         id="mobile-nav"
         aria-label="Mobile"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-bg/95 backdrop-blur"
+        className="border-border bg-bg/95 absolute inset-x-0 top-full border-b backdrop-blur"
       >
         <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8">
           {items.map((item) => {

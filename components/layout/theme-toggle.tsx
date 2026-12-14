@@ -32,7 +32,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle colour theme"
       data-testid="theme-toggle"
-      className="inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+      className="text-muted hover:bg-surface-2 hover:text-fg inline-flex size-10 items-center justify-center rounded-lg transition-colors"
     >
       <Sun className="hidden size-[18px] dark:block" aria-hidden="true" />
       <Moon className="block size-[18px] dark:hidden" aria-hidden="true" />

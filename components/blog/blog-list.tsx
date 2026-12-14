@@ -37,7 +37,7 @@ export function BlogList({ posts, categories }: { posts: BlogListItem[]; categor
           maxLength={80}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search articles"
-          className="h-11 w-full max-w-sm rounded-lg border border-border bg-surface px-3 text-sm placeholder:text-subtle"
+          className="border-border bg-surface placeholder:text-subtle h-11 w-full max-w-sm rounded-lg border px-3 text-sm"
         />
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
           {[null, ...categories].map((c) => (
@@ -57,15 +57,15 @@ export function BlogList({ posts, categories }: { posts: BlogListItem[]; categor
         </div>
       </div>
       {results.length === 0 ? (
-        <p className="mt-10 text-muted" role="status">
+        <p className="text-muted mt-10" role="status">
           No articles match your search.
         </p>
       ) : (
-        <ul className="mt-8 divide-y divide-border border-y border-border">
+        <ul className="divide-border border-border mt-8 divide-y border-y">
           {results.map((p) => (
             <li key={p.slug}>
               <article className="py-6">
-                <p className="flex flex-wrap items-center gap-2 text-sm text-subtle">
+                <p className="text-subtle flex flex-wrap items-center gap-2 text-sm">
                   <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.readingMinutes} min read · <Badge>{p.category}</Badge>
                   {p.draft ? <Badge className="border-amber-500/40 text-amber-500">Draft (dev only)</Badge> : null}
                 </p>
@@ -74,7 +74,7 @@ export function BlogList({ posts, categories }: { posts: BlogListItem[]; categor
                     {p.title}
                   </Link>
                 </h2>
-                <p className="mt-2 text-muted">{p.description}</p>
+                <p className="text-muted mt-2">{p.description}</p>
               </article>
             </li>
           ))}

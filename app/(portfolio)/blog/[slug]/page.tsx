@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
     type: "article",
     publishedTime: post.date,
     noIndex: post.draft,
+    defaultImage: false,
   });
 }
 
@@ -41,19 +42,19 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     <Container>
       <JsonLd data={articleJsonLd(post)} />
       <div className="pt-10">
-        <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+        <Link href="/blog" className="text-muted hover:text-fg inline-flex items-center gap-1.5 text-sm">
           <ArrowLeft className="size-4" aria-hidden="true" /> All articles
         </Link>
       </div>
-      <div className="grid gap-12 pb-12 pt-8 lg:grid-cols-[1fr_14rem]">
-        <article className="min-w-0 max-w-[44rem]">
-          <header className="border-b border-border pb-8">
-            <p className="flex flex-wrap items-center gap-2 text-sm text-subtle">
+      <div className="grid gap-12 pt-8 pb-12 lg:grid-cols-[1fr_14rem]">
+        <article className="max-w-[44rem] min-w-0">
+          <header className="border-border border-b pb-8">
+            <p className="text-subtle flex flex-wrap items-center gap-2 text-sm">
               <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read · <Badge>{post.category}</Badge>
               {post.draft ? <Badge className="border-amber-500/40 text-amber-500">Draft (dev only)</Badge> : null}
             </p>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{post.title}</h1>
-            <p className="mt-4 text-lg text-muted">{post.description}</p>
+            <p className="text-muted mt-4 text-lg">{post.description}</p>
           </header>
           <div className="prose-article pt-8">
             <Content />
@@ -62,7 +63,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         {post.toc.length > 0 ? (
           <nav aria-label="Table of contents" className="hidden lg:block">
             <div className="sticky top-24">
-              <p className="mb-3 text-xs font-medium uppercase tracking-wider text-subtle">On this page</p>
+              <p className="text-subtle mb-3 text-xs font-medium tracking-wider uppercase">On this page</p>
               <ul className="space-y-2 text-sm">
                 {post.toc.map((t) => (
                   <li key={t.id} className={t.depth === 3 ? "pl-3" : undefined}>
@@ -77,7 +78,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         ) : null}
       </div>
       {related.length > 0 ? (
-        <section aria-labelledby="related" className="border-t border-border py-10">
+        <section aria-labelledby="related" className="border-border border-t py-10">
           <h2 id="related" className="text-lg font-semibold">
             Related articles
           </h2>

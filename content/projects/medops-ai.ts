@@ -77,7 +77,13 @@ export const medopsAi: Project = {
         { name: "Client", items: ["Next.js 16 admin console", "Server-side session (httpOnly JWT cookie)"] },
         {
           name: "API — FastAPI",
-          items: ["Auth + role checks (admin, staff, provider)", "Scheduling", "Knowledge assistant (RAG)", "Operations agent (LangGraph)", "Document intelligence"],
+          items: [
+            "Auth + role checks (admin, staff, provider)",
+            "Scheduling",
+            "Knowledge assistant (RAG)",
+            "Operations agent (LangGraph)",
+            "Document intelligence",
+          ],
         },
         { name: "Async", items: ["Transactional outbox", "Automation worker (SKIP LOCKED)"] },
         { name: "Data", items: ["PostgreSQL 17", "pgvector HNSW index", "Alembic migrations"] },
@@ -94,7 +100,8 @@ export const medopsAi: Project = {
       {
         title: "Prevent double bookings in the database, not only in application code",
         why: "An EXCLUDE USING gist constraint over (provider, time range) makes overlapping appointments impossible even when two requests race past application checks.",
-        alternatives: "Application-level checks alone fail under concurrency; this was demonstrated with a negative control where all 5 racing bookings succeeded.",
+        alternatives:
+          "Application-level checks alone fail under concurrency; this was demonstrated with a negative control where all 5 racing bookings succeeded.",
       },
       {
         title: "Transactional outbox for automation",

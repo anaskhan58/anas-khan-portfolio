@@ -16,7 +16,19 @@ export const engineeringPortfolio: Project = {
   kind: "Personal project",
   period: "2026",
   categories: ["Full Stack", "DevOps and Infrastructure"],
-  stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "MDX", "Zod", "Vitest", "Playwright", "axe-core", "GitHub Actions", "Vercel"],
+  stack: [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "MDX",
+    "Zod",
+    "Vitest",
+    "Playwright",
+    "axe-core",
+    "GitHub Actions",
+    "Vercel",
+  ],
   repo: null,
   demo: null,
   metrics: [],
@@ -28,7 +40,8 @@ export const engineeringPortfolio: Project = {
     solution:
       "Every project is a typed object validated by a Zod schema at build time; each metric must name the file it came from. Pages are prerendered, the only client JavaScript is the theme toggle, mobile menu, project search and copy-code buttons, and unfinished sections stay hidden until they have real content.",
     architecture: {
-      summary: "Content lives in the repository. The build validates it and prerenders every route; Vercel serves the static output from its CDN.",
+      summary:
+        "Content lives in the repository. The build validates it and prerenders every route; Vercel serves the static output from its CDN.",
       layers: [
         { name: "Content", items: ["Typed project files (Zod)", "MDX articles", "Milestones and resources"] },
         { name: "Build — Next.js 16", items: ["Server Components", "Static generation", "Generated OG images", "Sitemap and robots"] },

@@ -35,21 +35,24 @@ export default function HomePage() {
         <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[-12rem] -z-10 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-accent/20 via-accent-2/15 to-transparent blur-3xl"
+          className="from-accent/20 via-accent-2/15 pointer-events-none absolute top-[-12rem] left-1/2 -z-10 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r to-transparent blur-3xl"
         />
-        <Container className="pb-16 pt-16 sm:pb-24 sm:pt-28">
+        <Container className="pt-16 pb-16 sm:pt-28 sm:pb-24">
           <div className="animate-fade-up">
             {siteConfig.availability.open ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs font-medium text-muted">
-                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+              <p className="border-border bg-surface/80 text-muted inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
+                <span className="bg-success size-1.5 rounded-full" aria-hidden="true" />
                 {siteConfig.availability.label}
               </p>
             ) : null}
             <h1 id="hero-title" className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-              <span className="block text-muted text-2xl sm:text-3xl font-medium mb-3">{siteConfig.name}</span>
+              <span className="text-muted mb-3 block text-2xl font-medium sm:text-3xl">
+                {siteConfig.name}
+                <span className="sr-only">: </span>
+              </span>
               <span className="text-gradient">{siteConfig.headline}</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="text-muted mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">
               {siteConfig.education.degree} student at {siteConfig.education.institutionShort}, graduating in{" "}
               {siteConfig.education.graduationYear}. I build AI, backend and data systems and test the claims they make: database-enforced
               scheduling, cited RAG with guardrails, and audit analytics run on full transaction populations.
@@ -62,7 +65,7 @@ export default function HomePage() {
                 <a
                   href={siteConfig.resume.pdfPath}
                   download
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium hover:bg-surface-2"
+                  className="border-border-strong bg-surface hover:bg-surface-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium"
                 >
                   Download resume
                 </a>
@@ -89,16 +92,16 @@ export default function HomePage() {
           </h2>
           <div className="grid gap-4 md:grid-cols-6">
             <Card className="md:col-span-2">
-              <GraduationCap className="size-5 text-accent" aria-hidden="true" />
-              <p className="mt-4 text-sm text-muted">Education</p>
+              <GraduationCap className="text-accent size-5" aria-hidden="true" />
+              <p className="text-muted mt-4 text-sm">Education</p>
               <p className="mt-1 font-semibold">{siteConfig.education.institution}</p>
-              <p className="mt-1 text-sm text-muted">
+              <p className="text-muted mt-1 text-sm">
                 {siteConfig.education.degree} · {siteConfig.education.graduationYear}
               </p>
             </Card>
             <Card className="md:col-span-4">
-              <Target className="size-5 text-accent" aria-hidden="true" />
-              <p className="mt-4 text-sm text-muted">Roles I am applying for</p>
+              <Target className="text-accent size-5" aria-hidden="true" />
+              <p className="text-muted mt-4 text-sm">Roles I am applying for</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {siteConfig.targetRoles.map((r) => (
                   <li key={r}>
@@ -111,11 +114,11 @@ export default function HomePage() {
               <Link
                 key={`${project.slug}-${metric.label}`}
                 href={`/projects/${project.slug}`}
-                className="group rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong md:col-span-2"
+                className="group border-border bg-surface hover:border-border-strong rounded-2xl border p-6 transition-colors md:col-span-2"
               >
                 <p className="font-mono text-3xl font-semibold tracking-tight">{metric.value}</p>
-                <p className="mt-2 text-sm text-muted">{metric.label}</p>
-                <p className="mt-4 text-xs font-medium text-subtle group-hover:text-fg">{project.title} →</p>
+                <p className="text-muted mt-2 text-sm">{metric.label}</p>
+                <p className="text-subtle group-hover:text-fg mt-4 text-xs font-medium">{project.title} →</p>
               </Link>
             ))}
           </div>
@@ -164,7 +167,7 @@ export default function HomePage() {
             {skillGroups.slice(0, 6).map((g) => (
               <Card key={g.title} className="p-5">
                 <h3 className="text-sm font-semibold">{g.title}</h3>
-                <p className="mt-2 text-sm text-muted">{g.skills.map((s) => s.name).join(" · ")}</p>
+                <p className="text-muted mt-2 text-sm">{g.skills.map((s) => s.name).join(" · ")}</p>
               </Card>
             ))}
           </div>
@@ -176,12 +179,15 @@ export default function HomePage() {
         <section aria-labelledby="writing-title" className="mt-24">
           <Container>
             <SectionHeading id="writing-title" eyebrow="Writing" title="Latest articles" />
-            <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
+            <ul className="divide-border border-border bg-surface divide-y rounded-2xl border">
               {posts.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="flex flex-col gap-1 p-5 hover:bg-surface-2 sm:flex-row sm:items-baseline sm:justify-between">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="hover:bg-surface-2 flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:justify-between"
+                  >
                     <span className="font-medium">{post.title}</span>
-                    <span className="text-sm text-subtle">
+                    <span className="text-subtle text-sm">
                       {formatDate(post.date)} · {post.readingMinutes} min read
                     </span>
                   </Link>
@@ -197,13 +203,16 @@ export default function HomePage() {
         <section aria-labelledby="bip-title" className="mt-24">
           <Container>
             <Card className="relative overflow-hidden p-8 sm:p-10">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent-2/10 blur-3xl" />
-              <Hammer className="size-5 text-accent" aria-hidden="true" />
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-accent">Build in public</p>
+              <div
+                aria-hidden="true"
+                className="bg-accent-2/10 pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl"
+              />
+              <Hammer className="text-accent size-5" aria-hidden="true" />
+              <p className="text-accent mt-4 font-mono text-xs tracking-[0.18em] uppercase">Build in public</p>
               <h2 id="bip-title" className="mt-2 text-2xl font-semibold tracking-tight">
                 This site is a project too
               </h2>
-              <p className="mt-3 max-w-2xl text-muted">
+              <p className="text-muted mt-3 max-w-2xl">
                 I am documenting how this portfolio is designed, tested and deployed. Latest milestone ({formatDate(latestMilestone.date)}):{" "}
                 <span className="text-fg">{latestMilestone.title}.</span>
               </p>
@@ -223,7 +232,7 @@ export default function HomePage() {
           <h2 id="contact-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Hiring for 2027?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-muted">
+          <p className="text-muted mx-auto mt-3 max-w-xl">
             I am looking for AI, backend, data and software engineering roles. I would be glad to walk you through any project in detail.
           </p>
           <div className="mt-8 flex justify-center gap-3">

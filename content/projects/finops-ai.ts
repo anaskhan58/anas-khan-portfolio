@@ -35,6 +35,10 @@ export const finopsAi: Project = {
     ],
     lessons: ["A grounding check that only compares numbers can pass an answer that attaches the right number to the wrong label."],
     testing: ["pytest suite plus a verification command that checks the computed figures; Excel checks evaluated to 0.00 in Excel."],
-    limitations: ["Synthetic data; no GST/TDS or work-in-progress accounting.", "Power BI measures are written but were never run in Power BI.", "Runs locally; no CI."],
+    limitations: [
+      "Synthetic data; no GST/TDS or work-in-progress accounting.",
+      "Power BI measures are written but were never run in Power BI.",
+      "Runs locally; no CI.",
+    ],
   },
 };

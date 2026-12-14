@@ -46,3 +46,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /.lighthouse-tmp/
+
+# raw Lighthouse JSON (summaries are committed)
+/build-in-public/PERFORMANCE/*.json

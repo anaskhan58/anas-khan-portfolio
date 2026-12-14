@@ -20,8 +20,8 @@ export default function BuildInPublicPage() {
         title="How this portfolio is being built"
         description={
           <>
-            I am documenting this site as part of my 2027 off-campus job search: what was built, why, what went wrong and what was
-            measured. It is developed with Claude Code as an assistant; the full write-up is in the{" "}
+            I am documenting this site as part of my 2027 off-campus job search: what was built, why, what went wrong and what was measured.
+            It is developed with Claude Code as an assistant; the full write-up is in the{" "}
             <Link href="/projects/engineering-portfolio" className="text-accent underline underline-offset-4">
               case study
             </Link>
@@ -29,23 +29,23 @@ export default function BuildInPublicPage() {
           </>
         }
       />
-      <ol className="relative max-w-3xl space-y-10 border-l border-border py-12 pl-8" aria-label="Development timeline">
+      <ol className="border-border relative max-w-3xl space-y-10 border-l py-12 pl-8" aria-label="Development timeline">
         {milestones.map((m) => (
           <li key={m.id} className="relative">
-            <span className="absolute -left-[2.6rem] top-0.5 grid size-5 place-items-center rounded-full bg-bg">
+            <span className="bg-bg absolute top-0.5 -left-[2.6rem] grid size-5 place-items-center rounded-full">
               {m.status === "done" ? (
-                <CheckCircle2 className="size-5 text-success" aria-label="Completed" />
+                <CheckCircle2 className="text-success size-5" aria-label="Completed" />
               ) : (
-                <CircleDot className="size-5 text-accent" aria-label="In progress" />
+                <CircleDot className="text-accent size-5" aria-label="In progress" />
               )}
             </span>
-            <time dateTime={m.date} className="font-mono text-xs text-subtle">
+            <time dateTime={m.date} className="text-subtle font-mono text-xs">
               {formatDate(m.date)}
             </time>
             <h2 className="mt-1 text-lg font-semibold tracking-tight">{m.title}</h2>
-            <p className="mt-2 text-muted">{m.summary}</p>
+            <p className="text-muted mt-2">{m.summary}</p>
             {m.highlights.length > 0 ? (
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+              <ul className="text-muted mt-3 list-disc space-y-1 pl-5 text-sm">
                 {m.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
@@ -55,7 +55,14 @@ export default function BuildInPublicPage() {
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {m.screenshots.map((s) => (
                   <Card key={s.src} className="overflow-hidden p-0">
-                    <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 640px) 360px, 100vw" className="h-auto w-full" />
+                    <Image
+                      src={s.src}
+                      alt={s.alt}
+                      width={s.width}
+                      height={s.height}
+                      sizes="(min-width: 640px) 360px, 100vw"
+                      className="h-auto w-full"
+                    />
                   </Card>
                 ))}
               </div>

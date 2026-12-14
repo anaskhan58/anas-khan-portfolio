@@ -20,10 +20,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={cn(
-                "rounded-md px-3 py-2 text-sm transition-colors",
-                active ? "text-fg" : "text-muted hover:text-fg",
-              )}
+              className={cn("rounded-md px-3 py-2 text-sm transition-colors", active ? "text-fg" : "text-muted hover:text-fg")}
             >
               {item.label}
             </Link>

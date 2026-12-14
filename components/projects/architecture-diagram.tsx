@@ -9,25 +9,25 @@ type Layer = { name: string; items: string[] };
  */
 export function ArchitectureDiagram({ title, layers }: { title: string; layers: Layer[] }) {
   return (
-    <figure className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-6">
+    <figure className="border-border bg-surface-2/60 rounded-2xl border p-4 sm:p-6">
       <ol className="flex flex-col items-stretch" aria-label={title}>
         {layers.map((layer, i) => (
           <li key={layer.name} className="flex flex-col items-center">
-            <div className="w-full rounded-xl border border-border bg-surface p-4">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">{layer.name}</p>
+            <div className="border-border bg-surface w-full rounded-xl border p-4">
+              <p className="text-accent mb-3 font-mono text-[11px] tracking-[0.16em] uppercase">{layer.name}</p>
               <ul className="flex flex-wrap gap-2">
                 {layer.items.map((item) => (
-                  <li key={item} className="rounded-md border border-border bg-bg px-2.5 py-1.5 text-sm">
+                  <li key={item} className="border-border bg-bg rounded-md border px-2.5 py-1.5 text-sm">
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            {i < layers.length - 1 ? <ArrowDown className="my-2 size-4 text-subtle" aria-hidden="true" /> : null}
+            {i < layers.length - 1 ? <ArrowDown className="text-subtle my-2 size-4" aria-hidden="true" /> : null}
           </li>
         ))}
       </ol>
-      <figcaption className="mt-4 text-xs text-subtle">Architecture illustration · {title}</figcaption>
+      <figcaption className="text-muted mt-4 text-xs">Architecture illustration · {title}</figcaption>
     </figure>
   );
 }

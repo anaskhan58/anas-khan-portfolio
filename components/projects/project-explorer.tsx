@@ -1,32 +1,54 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ProjectSummary } from "@/lib/content/projects";
 import { buildSearchString, categoryFromSlug, CATEGORY_SLUGS, filterProjects, normaliseQuery } from "@/lib/search/projects";
 import { cn } from "@/lib/utils/cn";
-import type { ProjectCategory } from "@/lib/validation/schemas";
+import type { ProjectCategory } from "@/lib/validation/categories";
 import { ProjectCard } from "./project-card";
 
 const DEBOUNCE_MS = 250;
+const URL_CHANGE_EVENT = "project-filters-change";
+
+/*
+ * The URL query string is read with useSyncExternalStore instead of
+ * useSearchParams. The server snapshot is "" (no filters), so the
+ * prerendered list hydrates in place without a Suspense fallback being
+ * swapped out, which keeps the Largest Contentful Paint element stable.
+ */
+function subscribe(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(URL_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(URL_CHANGE_EVENT, onChange);
+  };
+}
+const getSnapshot = () => window.location.search;
+const getServerSnapshot = () => "";
+
+function writeUrl(q: string, c: ProjectCategory | null) {
+  const next = `${window.location.pathname}${buildSearchString(q, c)}`;
+  // Native history updates are supported by the App Router and keep scroll position.
+  window.history.replaceState(window.history.state, "", next);
+  window.dispatchEvent(new Event(URL_CHANGE_EVENT));
+}
 
 /**
  * Client-side search and category filter. The URL (?q=&category=) is the
  * source of truth so filtered views can be shared and survive reloads.
- * The input updates instantly; the URL update is debounced.
+ * The input and results update instantly; the URL update is debounced.
  */
 export function ProjectExplorer({ projects, categories }: { projects: ProjectSummary[]; categories: ProjectCategory[] }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const urlQuery = normaliseQuery(searchParams.get("q"));
-  const category = categoryFromSlug(searchParams.get("category"));
+  const search = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const params = new URLSearchParams(search);
+  const urlQuery = normaliseQuery(params.get("q"));
+  const category = categoryFromSlug(params.get("category"));
 
   const [query, setQuery] = useState(urlQuery);
   const [lastUrlQuery, setLastUrlQuery] = useState(urlQuery);
-  // Sync input when the URL changes externally (back/forward navigation).
+  // Sync the input when the URL changes from outside (first load, back/forward).
   if (urlQuery !== lastUrlQuery) {
     setLastUrlQuery(urlQuery);
     setQuery(urlQuery);
@@ -35,25 +57,26 @@ export function ProjectExplorer({ projects, categories }: { projects: ProjectSum
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  function navigate(q: string, c: ProjectCategory | null) {
-    router.replace(`${pathname}${buildSearchString(q, c)}`, { scroll: false });
-  }
-
   function onQueryChange(value: string) {
     setQuery(value);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => navigate(value, category), DEBOUNCE_MS);
+    timer.current = setTimeout(() => {
+      setLastUrlQuery(normaliseQuery(value));
+      writeUrl(value, category);
+    }, DEBOUNCE_MS);
   }
 
   function onCategory(c: ProjectCategory | null) {
     clearTimeout(timer.current);
-    navigate(query, c);
+    setLastUrlQuery(normaliseQuery(query));
+    writeUrl(query, c);
   }
 
   function reset() {
     clearTimeout(timer.current);
     setQuery("");
-    navigate("", null);
+    setLastUrlQuery("");
+    writeUrl("", null);
   }
 
   const results = useMemo(() => filterProjects(projects, query, category), [projects, query, category]);
@@ -66,7 +89,7 @@ export function ProjectExplorer({ projects, categories }: { projects: ProjectSum
           <label htmlFor="project-search" className="sr-only">
             Search projects
           </label>
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-subtle" aria-hidden="true" />
+          <Search className="text-subtle pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" aria-hidden="true" />
           <input
             id="project-search"
             type="search"
@@ -75,7 +98,7 @@ export function ProjectExplorer({ projects, categories }: { projects: ProjectSum
             placeholder="Search by name, technology or topic"
             maxLength={80}
             autoComplete="off"
-            className="h-11 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-sm placeholder:text-subtle focus:border-accent"
+            className="border-border bg-surface placeholder:text-subtle focus:border-accent h-11 w-full rounded-lg border pr-3 pl-9 text-sm"
           />
         </div>
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
@@ -90,7 +113,7 @@ export function ProjectExplorer({ projects, categories }: { projects: ProjectSum
         </div>
       </div>
 
-      <p className="mt-6 text-sm text-muted" role="status" aria-live="polite" data-testid="result-count">
+      <p className="text-muted mt-6 text-sm" role="status" aria-live="polite" data-testid="result-count">
         {results.length === 1 ? "1 project" : `${results.length} projects`}
         {hasFilters ? " match your filters" : ""}
       </p>
@@ -104,13 +127,13 @@ export function ProjectExplorer({ projects, categories }: { projects: ProjectSum
           ))}
         </ul>
       ) : (
-        <div className="mt-4 rounded-2xl border border-dashed border-border-strong p-10 text-center" data-testid="empty-state">
+        <div className="border-border-strong mt-4 rounded-2xl border border-dashed p-10 text-center" data-testid="empty-state">
           <p className="font-medium">No projects match these filters.</p>
-          <p className="mt-1 text-sm text-muted">Try a broader term such as “Python” or “PostgreSQL”, or clear the filters.</p>
+          <p className="text-muted mt-1 text-sm">Try a broader term such as “Python” or “PostgreSQL”, or clear the filters.</p>
           <button
             type="button"
             onClick={reset}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-border-strong px-4 text-sm font-medium hover:bg-surface-2"
+            className="border-border-strong hover:bg-surface-2 mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-medium"
           >
             <X className="size-4" aria-hidden="true" />
             Clear filters

@@ -10,7 +10,7 @@ export function Badge({ className, ...props }: ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border border-border bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted",
+        "border-border bg-surface-2 text-muted inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium",
         className,
       )}
       {...props}
@@ -44,26 +44,48 @@ export function ExternalButton({ variant = "secondary", className, children, ...
   );
 }
 
-export function PageHeader({ eyebrow, title, description, children }: { eyebrow?: string; title: string; description?: ReactNode; children?: ReactNode }) {
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  children,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
-    <header className="border-b border-border pb-10 pt-14 sm:pt-20">
-      {eyebrow ? <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p> : null}
+    <header className="border-border border-b pt-14 pb-10 sm:pt-20">
+      {eyebrow ? <p className="text-accent mb-3 font-mono text-xs tracking-[0.18em] uppercase">{eyebrow}</p> : null}
       <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
-      {description ? <div className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</div> : null}
+      {description ? <div className="text-muted mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{description}</div> : null}
       {children}
     </header>
   );
 }
 
-export function SectionHeading({ id, eyebrow, title, description, action }: { id?: string; eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
+export function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  description,
+  action,
+}: {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        {eyebrow ? <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p> : null}
+        {eyebrow ? <p className="text-accent mb-2 font-mono text-xs tracking-[0.18em] uppercase">{eyebrow}</p> : null}
         <h2 id={id} className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {title}
         </h2>
-        {description ? <p className="mt-2 max-w-2xl text-muted">{description}</p> : null}
+        {description ? <p className="text-muted mt-2 max-w-2xl">{description}</p> : null}
       </div>
       {action}
     </div>
@@ -71,5 +93,5 @@ export function SectionHeading({ id, eyebrow, title, description, action }: { id
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-2xl border border-border bg-surface p-6", className)} {...props} />;
+  return <div className={cn("border-border bg-surface rounded-2xl border p-6", className)} {...props} />;
 }
