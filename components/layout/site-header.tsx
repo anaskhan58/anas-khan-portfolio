@@ -15,11 +15,11 @@ export function SiteHeader() {
         <Link href="/" className="group flex items-center gap-2.5 font-semibold tracking-tight">
           <span
             aria-hidden="true"
-            className="from-accent to-accent-2 text-accent-fg grid size-8 place-items-center rounded-lg bg-gradient-to-br font-mono text-[13px] font-bold"
+            className="border-accent-2 text-fg font-display grid size-9 place-items-center rounded-md border text-[13px] font-medium tracking-[0.12em]"
           >
             AK
           </span>
-          <span className="text-[15px]">{siteConfig.name}</span>
+          <span className="font-display text-[15px] font-normal">{siteConfig.name}</span>
         </Link>
         <nav aria-label="Primary" className="flex items-center">
           <NavLinks items={items} />

@@ -150,8 +150,8 @@ function FilterChip({ active, className, ...props }: React.ComponentProps<"butto
       type="button"
       aria-pressed={active}
       className={cn(
-        "min-h-9 rounded-full border px-3.5 text-sm transition-colors",
-        active ? "border-fg bg-fg text-bg" : "border-border bg-surface text-muted hover:border-border-strong hover:text-fg",
+        "min-h-9 rounded-full border px-4 text-sm transition-colors",
+        active ? "border-accent bg-accent text-accent-fg" : "bg-surface-2 text-muted hover:text-fg border-transparent",
         className,
       )}
       {...props}

@@ -19,10 +19,10 @@ export function Badge({ className, ...props }: ComponentProps<"span">) {
 }
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 min-h-11";
+  "inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 font-mono text-sm transition-colors focus-visible:outline-2 min-h-11";
 const buttonVariants = {
-  primary: "bg-fg text-bg hover:bg-fg/85",
-  secondary: "border border-border-strong bg-surface text-fg hover:bg-surface-2",
+  primary: "border border-accent bg-accent text-accent-fg hover:bg-accent/85",
+  secondary: "border border-border-strong bg-transparent text-fg hover:border-accent hover:text-accent",
   ghost: "text-muted hover:text-fg hover:bg-surface-2",
 } as const;
 
@@ -58,7 +58,7 @@ export function PageHeader({
   return (
     <header className="border-border border-b pt-14 pb-10 sm:pt-20">
       {eyebrow ? <p className="text-accent mb-3 font-mono text-xs tracking-[0.18em] uppercase">{eyebrow}</p> : null}
-      <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
+      <h1 className="border-accent-2 border-l-[3px] pl-4 text-3xl font-normal text-balance sm:text-5xl">{title}</h1>
       {description ? <div className="text-muted mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{description}</div> : null}
       {children}
     </header>
@@ -82,7 +82,7 @@ export function SectionHeading({
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? <p className="text-accent mb-2 font-mono text-xs tracking-[0.18em] uppercase">{eyebrow}</p> : null}
-        <h2 id={id} className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 id={id} className="border-accent-2 border-l-[3px] pl-3 text-2xl font-normal sm:text-3xl">
           {title}
         </h2>
         {description ? <p className="text-muted mt-2 max-w-2xl">{description}</p> : null}
@@ -93,5 +93,5 @@ export function SectionHeading({
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("border-border bg-surface rounded-2xl border p-6", className)} {...props} />;
+  return <div className={cn("card-glow border-border bg-surface rounded-2xl border p-6", className)} {...props} />;
 }

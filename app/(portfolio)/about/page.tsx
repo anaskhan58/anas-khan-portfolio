@@ -37,13 +37,15 @@ export default function AboutPage() {
         <div className="text-muted max-w-2xl space-y-6 text-[17px] leading-relaxed">
           <p>
             I am <span className="text-fg">{siteConfig.name}</span>, a {siteConfig.education.degree} student at{" "}
-            {siteConfig.education.institution}, graduating in {siteConfig.education.graduationYear}.
+            <span className="hl-chip">{siteConfig.education.institution}</span>, graduating in {siteConfig.education.graduationYear}.
           </p>
           <p>
-            My degree is in biomedical engineering, but the work I enjoy most is building software that holds up in real use. Through 2025
-            and 2026 I have moved deliberately in that direction by building complete systems rather than isolated exercises: a healthcare
-            operations platform with an agent and a retrieval assistant, audit and finance analytics on full transaction populations, and a
-            scheduled news pipeline that has run every day on free infrastructure.
+            My degree is in biomedical engineering, but the work I enjoy most is building{" "}
+            <span className="hl">software that holds up in real use</span>. Through 2025 and 2026 I have moved deliberately in that
+            direction by building complete systems rather than isolated exercises: a{" "}
+            <span className="hl">healthcare operations platform</span> with an agent and a retrieval assistant,{" "}
+            <span className="hl">audit and finance analytics</span> on full transaction populations, and a scheduled{" "}
+            <span className="hl">news pipeline</span> that has run every day on free infrastructure.
           </p>
           <p>
             The biomedical background still shapes how I work. It made me careful about data that represents people, which is why my
@@ -66,9 +68,9 @@ export default function AboutPage() {
           </div>
           <h2 className="text-fg pt-6 text-2xl font-semibold tracking-tight">What I am looking for</h2>
           <p>
-            I am open to {siteConfig.education.graduationYear} graduate roles in AI engineering, backend and data engineering, and software
-            development, especially on teams that ship AI features into real products and care about reliability. The fastest way to see how
-            I work is the{" "}
+            I am open to {siteConfig.education.graduationYear} graduate roles in{" "}
+            <span className="hl-chip">AI engineering, backend and data engineering, and software development</span>, especially on teams
+            that ship AI features into real products and care about reliability. The fastest way to see how I work is the{" "}
             <Link href="/projects" className="text-accent underline underline-offset-4">
               project case studies
             </Link>
@@ -76,7 +78,7 @@ export default function AboutPage() {
           </p>
         </div>
         <aside aria-label="Quick facts">
-          <Card className="sticky top-24">
+          <Card className="sticky top-24 p-6">
             <dl className="space-y-4 text-sm">
               <div>
                 <dt className="text-subtle">Education</dt>

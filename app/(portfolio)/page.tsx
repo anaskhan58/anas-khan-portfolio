@@ -1,7 +1,7 @@
-import { ArrowRight, GraduationCap, Hammer, Target } from "lucide-react";
+import { ArrowRight, Download, GraduationCap, Hammer, Target } from "lucide-react";
 import Link from "next/link";
-import { GitHubIcon } from "@/components/shared/brand-icons";
-import { Badge, ButtonLink, Card, Container, ExternalButton, SectionHeading } from "@/components/shared/primitives";
+import { LowPolySea } from "@/components/home/lowpoly-sea";
+import { Badge, ButtonLink, Card, Container, SectionHeading } from "@/components/shared/primitives";
 import { ProjectCard } from "@/components/projects/project-card";
 import { siteConfig } from "@/config/site";
 import { social } from "@/config/social";
@@ -10,6 +10,10 @@ import { skillGroups } from "@/content/skills";
 import { getPublishedPosts } from "@/lib/content/blog";
 import { getFeaturedProjects, getProjectBySlug, toSummary } from "@/lib/content/projects";
 import { formatDate } from "@/lib/utils/format";
+
+const HERO_BUTTON =
+  "inline-flex min-h-11 items-center gap-2 rounded-md border border-white/80 bg-black/20 px-4 py-2 font-mono text-base text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-black";
+const VERTICAL_LINK = "font-display text-lg text-white/85 [writing-mode:vertical-rl] transition-colors hover:text-white";
 
 /** Highlight metrics shown on the homepage; each links to its case study. */
 const HIGHLIGHTS: { slug: string; metricIndex: number }[] = [
@@ -31,61 +35,82 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section aria-labelledby="hero-title" className="relative overflow-hidden">
-        <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+      <section
+        aria-labelledby="hero-title"
+        className="relative isolate flex h-[calc(100svh-4rem)] min-h-[34rem] flex-col items-center overflow-hidden bg-black text-white"
+      >
+        <LowPolySea className="absolute inset-0 -z-10 size-full" />
         <div
           aria-hidden="true"
-          className="from-accent/20 via-accent-2/15 pointer-events-none absolute top-[-12rem] left-1/2 -z-10 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r to-transparent blur-3xl"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_55%,rgba(0,0,0,0.35),transparent_45%),linear-gradient(to_bottom,transparent_70%,rgba(0,0,0,0.45))]"
         />
-        <Container className="pt-16 pb-16 sm:pt-28 sm:pb-24">
-          <div className="animate-fade-up">
-            {siteConfig.availability.open ? (
-              <p className="border-border bg-surface/80 text-muted inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
-                <span className="bg-success size-1.5 rounded-full" aria-hidden="true" />
-                {siteConfig.availability.label}
-              </p>
-            ) : null}
-            <h1 id="hero-title" className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-              <span className="text-muted mb-3 block text-2xl font-medium sm:text-3xl">
-                {siteConfig.name}
-                <span className="sr-only">: </span>
-              </span>
-              <span className="text-gradient">{siteConfig.headline}</span>
-            </h1>
-            <p className="text-muted mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">
-              {siteConfig.education.degree} student at {siteConfig.education.institutionShort}, graduating in{" "}
-              {siteConfig.education.graduationYear}. I build AI, backend and data systems and test the claims they make: database-enforced
-              scheduling, cited RAG with guardrails, and audit analytics run on full transaction populations.
+
+        <Link href="/about" className={`${VERTICAL_LINK} mt-5`}>
+          About
+        </Link>
+
+        <div className="animate-fade-up flex flex-1 flex-col items-center justify-center px-5 text-center [text-shadow:0_2px_16px_rgba(0,0,0,0.55)]">
+          {siteConfig.availability.open ? (
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-3 py-1 text-xs text-white/90 backdrop-blur-sm">
+              <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              {siteConfig.availability.label}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/projects">
-                View projects <ArrowRight className="size-4" aria-hidden="true" />
-              </ButtonLink>
-              {siteConfig.resume.pdfPath ? (
-                <a
-                  href={siteConfig.resume.pdfPath}
-                  download
-                  className="border-border-strong bg-surface hover:bg-surface-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium"
-                >
-                  Download resume
-                </a>
-              ) : (
-                <ButtonLink href="/resume" variant="secondary">
-                  Resume
-                </ButtonLink>
-              )}
-              {social.github ? (
-                <ExternalButton href={social.github} variant="ghost">
-                  <GitHubIcon className="size-4" /> GitHub
-                </ExternalButton>
-              ) : null}
-            </div>
+          ) : null}
+          <h1 id="hero-title" className="mt-6 max-w-4xl">
+            <span className="block text-5xl font-light tracking-tight text-[#e3ebf3] sm:text-7xl">
+              {siteConfig.name}
+              <span className="sr-only">: </span>
+            </span>
+            <span className="mt-4 block font-sans text-base font-normal tracking-normal text-white/85 sm:text-lg">
+              {siteConfig.headline}
+            </span>
+          </h1>
+          <p className="mt-2 text-sm text-white/75">
+            {siteConfig.education.degree} · {siteConfig.education.institutionShort} · {siteConfig.education.graduationYear}
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/projects" className={HERO_BUTTON}>
+              View projects
+            </Link>
+            {siteConfig.resume.pdfPath ? (
+              <a href={siteConfig.resume.pdfPath} download className={HERO_BUTTON}>
+                <Download className="size-4" aria-hidden="true" /> Resume
+              </a>
+            ) : (
+              <Link href="/resume" className={HERO_BUTTON}>
+                <Download className="size-4" aria-hidden="true" /> Resume
+              </Link>
+            )}
           </div>
-        </Container>
+        </div>
+
+        <div className="grid w-full grid-cols-3 items-end px-5 pb-5 sm:px-8">
+          <p className="flex items-center gap-2 text-sm text-white/90">
+            {social.github ? (
+              <a href={social.github} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                GitHub<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+            {social.github && social.linkedin ? (
+              <span aria-hidden="true" className="text-white/50">
+                /
+              </span>
+            ) : null}
+            {social.linkedin ? (
+              <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+          </p>
+          <Link href="/projects" className={`${VERTICAL_LINK} justify-self-center`}>
+            Work
+          </Link>
+          <span />
+        </div>
       </section>
 
       {/* At a glance */}
-      <section aria-labelledby="glance-title">
+      <section aria-labelledby="glance-title" className="mt-20">
         <Container>
           <h2 id="glance-title" className="sr-only">
             At a glance

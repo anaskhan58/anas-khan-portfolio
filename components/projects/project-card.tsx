@@ -18,7 +18,7 @@ export function ProjectCard({
     <article
       data-testid="project-card"
       className={cn(
-        "group border-border bg-surface hover:border-border-strong relative flex h-full flex-col rounded-2xl border p-6 transition-colors",
+        "group card-glow border-border bg-surface hover:border-accent/60 relative flex h-full flex-col rounded-2xl border p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function ProjectCard({
         <span className="text-subtle font-mono text-xs">{project.kind}</span>
         {project.featured ? <Badge className="border-accent/30 bg-accent/10 text-accent">Featured</Badge> : null}
       </div>
-      <Heading className="text-lg font-semibold tracking-tight">
+      <Heading className="text-lg font-medium">
         <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
           {project.title}
         </Link>

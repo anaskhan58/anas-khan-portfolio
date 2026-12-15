@@ -5,38 +5,38 @@
 
 /* ---------- Design tokens ---------- */
 :root {
-  --bg: #fafafa;
+  --bg: #f4f7fb;
   --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --fg: #18181b;
-  --muted: #52525b;
-  --subtle: #71717a;
-  --accent: #3b5bdb;
-  --accent-2: #7c3aed;
+  --surface-2: #eaf0f7;
+  --border: #dbe3ee;
+  --border-strong: #c3cfdf;
+  --fg: #0f172a;
+  --muted: #475569;
+  --subtle: #56657b;
+  --accent: #2563eb;
+  --accent-2: #0f766e;
   --accent-fg: #ffffff;
-  --ring: #3b5bdb;
+  --ring: #2563eb;
   --success: #15803d;
   --code-bg: #f6f8fa;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0a0b0e;
-  --surface: #111318;
-  --surface-2: #171a21;
-  --border: #23262e;
-  --border-strong: #31353f;
-  --fg: #e8e9ed;
-  --muted: #a1a6b1;
-  --subtle: #8a909c;
-  --accent: #7b93ff;
-  --accent-2: #a78bfa;
-  --accent-fg: #0a0b0e;
-  --ring: #8ea2ff;
-  --success: #4ade80;
-  --code-bg: #0d1117;
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #17223a;
+  --border: #22304a;
+  --border-strong: #33445f;
+  --fg: #e6edf5;
+  --muted: #a7b4c8;
+  --subtle: #8b9ab0;
+  --accent: #60a5fa;
+  --accent-2: #2dd4bf;
+  --accent-fg: #0b1120;
+  --ring: #7cb4ff;
+  --success: #34d399;
+  --code-bg: #0d1424;
   color-scheme: dark;
 }
 
@@ -54,8 +54,9 @@
   --color-accent-fg: var(--accent-fg);
   --color-ring: var(--ring);
   --color-success: var(--success);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-body), "Helvetica Neue", Helvetica, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Helvetica Neue", Helvetica, ui-sans-serif, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* ---------- Base ---------- */
@@ -67,8 +68,47 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
+}
+
+/* Headings use the light geometric display face. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-montserrat), "Helvetica Neue", Helvetica, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Soft, tinted keyword highlights used in long-form copy. */
+.hl {
+  color: var(--success);
+  font-weight: 700;
+}
+.hl-chip {
+  color: #1d4ed8;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Card with a thin gradient rule along its top edge. */
+.dark .hl-chip {
+  color: #93c5fd;
+}
+
+.card-glow {
+  position: relative;
+  overflow: hidden;
+}
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--success), var(--accent), #8b5cf6);
+  opacity: 0.8;
 }
 
 ::selection {
